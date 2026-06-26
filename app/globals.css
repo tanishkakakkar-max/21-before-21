@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-hanken);
+  --font-display: var(--font-cormorant);
+  --font-body: var(--font-hanken);
+
+  --color-paper: #FFFFFF;
+  --color-ink: #2D2926;
+  --color-ink-soft: #9B8E82;
+  --color-sage: #FF7A3D;
+  --color-sage-deep: #E85D1C;
+  --color-rose: #FF6B8A;
+  --color-rose-deep: #E84D6E;
+  --color-honey: #FFD166;
+  --color-violet: #FFAB91;
+  --color-peach: #FFCBA4;
+  --color-card: #FFFFFF;
+}
+
+body {
+  background: #FFFFFF;
+  color: #1a1a1a;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.tulip-transition path,
+.tulip-transition line {
+  transition: fill 0.4s ease, stroke 0.4s ease;
+}
+
+.bloom-animate {
+  animation: tulip-bloom 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes tulip-bloom {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.18);
+  }
+  75% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bloom-animate {
+    animation: tulip-bloom-reduced 0.3s ease;
+  }
+
+  @keyframes tulip-bloom-reduced {
+    from {
+      opacity: 0.3;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  .tulip-transition path,
+  .tulip-transition line {
+    transition: none;
+  }
+}
